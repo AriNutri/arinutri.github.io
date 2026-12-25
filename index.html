@@ -36,11 +36,28 @@ h2{font-size:clamp(28px,2.7vw,40px);line-height:1.15}
 .bouton:hover{background:#ade2d0}
 :focus-visible{outline:3px solid var(--lien);outline-offset:4px}
 .outil :focus-visible{outline-color:#9cfbdd}
+.texte{max-width:100%}
+.demo{position:relative;width:100%;max-width:460px;margin:36px 0 0}
+.demo video{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:14px;background:#e5eee2}
+.demo button{position:absolute;right:10px;bottom:10px;width:44px;height:44px;padding:0;border:5px solid transparent;border-radius:50%;background:#046852 padding-box;color:#fff;cursor:pointer;display:grid;place-items:center}
+.demo button:hover{background-color:#03503f}
+.demo svg{width:15px;height:15px;fill:currentColor}
+.demo .lire,.demo.arret .pause{display:none}
+.demo.arret .lire{display:block}
+@media(min-width:1180px){
+  body{grid-template-columns:37fr 63fr}
+  .moi{padding-inline:clamp(28px,4vw,84px)}
+  .outil{flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(36px,4vw,80px);padding-inline:clamp(28px,4vw,84px)}
+  .texte{flex:0 1 400px}
+  .demo{flex:1 1 380px;max-width:640px;margin:0}
+  .logo{width:clamp(88px,7vw,150px);margin-bottom:20px}
+  h2{font-size:clamp(30px,2vw,34px)}
+}
 @media(max-width:760px),(max-width:1024px) and (orientation:portrait){
-  body{grid-template-columns:1fr;grid-template-rows:minmax(22vh,auto) 1fr}
-  .moi{justify-content:flex-end;padding:max(40px,env(safe-area-inset-top)) 28px 32px}
+  body{grid-template-columns:1fr;grid-template-rows:minmax(18vh,auto) 1fr}
+  .moi{justify-content:flex-end;padding:max(32px,env(safe-area-inset-top)) 28px 26px}
   .role{margin-top:14px;font-size:18px}
-  .outil{justify-content:flex-start;padding:32px 28px max(48px,env(safe-area-inset-bottom))}
+  .outil{justify-content:flex-start;padding:26px 28px max(48px,env(safe-area-inset-bottom))}
   .logo{width:72px;margin:0 0 12px -5px}
   h2{font-size:clamp(21px,6.6vw,34px)}
   .outil .accroche{font-size:19px;margin-top:10px}
@@ -60,12 +77,41 @@ h2{font-size:clamp(28px,2.7vw,40px);line-height:1.15}
   FIN -->
 </main>
 <section class="outil" aria-labelledby="outil">
+  <div class="texte">
   <svg class="logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28C16 19 11 13.5 3 12.5 3 21.5 7.5 27.5 16 28Z"/><path d="M16 28C16 19 21 13.5 29 12.5 29 21.5 24.5 27.5 16 28Z" fill="currentColor" fill-opacity=".28"/><path d="M16 28V10.5"/><path d="M16 11.5C13.8 7.6 16 3.8 21.5 3 22.3 8 20.3 11.3 16 11.5Z" fill="currentColor" stroke="none"/></svg>
   <h2 id="outil">Mon Compagnon Nutrition</h2>
   <p class="accroche">Mon aide-mémoire pour la pratique en nutrition clinique.</p>
   <p>Plus de 45 fiches synthèses, une par pathologie, couvrent les différents âges, du nourrisson à la personne aînée. Elles m’accompagnent dans l’évaluation, le choix des cibles nutritionnelles, les interventions et le suivi.</p>
   <p>S’y ajoutent des outils de calcul et un répertoire de sources classées par système.</p>
   <a class="bouton" href="https://mcn.arianepelletier.ca">Ouvrir mon compagnon</a>
+  </div>
+  <figure class="demo">
+    <video controls muted loop playsinline preload="none" width="1200" height="900" poster="mcn-promo-affiche.jpg" src="mcn-promo.mp4" aria-label="Aperçu animé et muet de l’outil : liste des fiches, courbe de croissance, nutrition entérale, courbe des glycémies et fiche synthèse"></video>
+    <button type="button" hidden>
+      <svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>
+      <svg class="lire" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>
+    </button>
+  </figure>
 </section>
+<script>
+// La vidéo joue sans son quand elle est à l'écran. Elle reste fixe pour les personnes qui limitent les animations.
+{
+  const demo = document.querySelector('.demo'), video = demo.querySelector('video'), bouton = demo.querySelector('button');
+  let voulu = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const afficher = () => {
+    demo.classList.toggle('arret', video.paused);
+    bouton.setAttribute('aria-label', video.paused ? 'Lire la vidéo' : 'Mettre la vidéo en pause');
+  };
+  const lire = () => video.play().catch(afficher);
+  video.controls = false;
+  video.muted = true;
+  bouton.hidden = false;
+  video.addEventListener('play', afficher);
+  video.addEventListener('pause', afficher);
+  bouton.addEventListener('click', () => { voulu = video.paused; voulu ? lire() : video.pause(); });
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (voulu) lire(); } else video.pause(); }, { threshold: 0.25 }).observe(video);
+  afficher();
+}
+</script>
 </body>
 </html>
