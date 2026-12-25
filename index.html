@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Ariane Pelletier</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Ariane Pelletier, stagiaire en nutrition. Mon Compagnon Nutrition, aide-mémoire en nutrition clinique : plus de 45 fiches synthèses par pathologie, du nourrisson à la personne aînée, avec des outils de calcul et un répertoire de sources classées par système.">
+<meta name="description" content="Ariane Pelletier, stagiaire en nutrition. Mon Compagnon Nutrition, aide-mémoire pour la pratique en nutrition clinique : plus de 45 fiches synthèses par pathologie, du nourrisson à la personne aînée, avec des outils de calcul et un répertoire de sources classées par système.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f5f1e7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1613" media="(prefers-color-scheme: dark)">
@@ -30,10 +30,8 @@ h1{font-size:clamp(46px,6.6vw,100px);line-height:1.02;letter-spacing:-.02em}
 .outil{background:var(--vert);color:#fff;align-items:flex-start}
 .logo{width:clamp(120px,15vw,210px);height:auto;margin:0 0 32px -10px}
 h2{font-size:clamp(28px,2.7vw,40px);line-height:1.15}
-.outil p{margin-top:12px;max-width:36ch}
-.outil ul{margin:8px 0 0;padding-left:20px;max-width:38ch}
-.outil li{margin-top:5px}
-.outil li::marker{color:#ade2d0}
+.outil p{margin-top:12px;max-width:40ch;text-wrap:pretty}
+.outil .accroche{margin-top:14px;font-size:20px;line-height:1.35;font-weight:600;max-width:30ch;text-wrap:balance}
 .bouton{display:inline-flex;align-items:center;min-height:52px;margin-top:28px;padding:12px 28px;border-radius:26px;background:#fcf9f4;color:#046852;font-weight:600;text-decoration:none}
 .bouton:hover{background:#ade2d0}
 :focus-visible{outline:3px solid var(--lien);outline-offset:4px}
@@ -43,7 +41,11 @@ h2{font-size:clamp(28px,2.7vw,40px);line-height:1.15}
   .moi{justify-content:flex-end;padding:max(40px,env(safe-area-inset-top)) 28px 32px}
   .role{margin-top:14px;font-size:18px}
   .outil{justify-content:flex-start;padding:32px 28px max(48px,env(safe-area-inset-bottom))}
-  .logo{width:80px;margin:0 0 16px -6px}
+  .logo{width:72px;margin:0 0 12px -5px}
+  h2{font-size:clamp(21px,6.6vw,34px)}
+  .outil .accroche{font-size:19px;margin-top:10px}
+  .outil p{margin-top:10px}
+  .bouton{margin-top:22px}
 }
 </style>
 </head>
@@ -60,12 +62,9 @@ h2{font-size:clamp(28px,2.7vw,40px);line-height:1.15}
 <section class="outil" aria-labelledby="outil">
   <svg class="logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28C16 19 11 13.5 3 12.5 3 21.5 7.5 27.5 16 28Z"/><path d="M16 28C16 19 21 13.5 29 12.5 29 21.5 24.5 27.5 16 28Z" fill="currentColor" fill-opacity=".28"/><path d="M16 28V10.5"/><path d="M16 11.5C13.8 7.6 16 3.8 21.5 3 22.3 8 20.3 11.3 16 11.5Z" fill="currentColor" stroke="none"/></svg>
   <h2 id="outil">Mon Compagnon Nutrition</h2>
-  <p>Mon aide-mémoire en nutrition clinique :</p>
-  <ul>
-    <li>plus de 45 fiches synthèses par pathologie, du nourrisson à la personne aînée</li>
-    <li>des outils de calcul</li>
-    <li>un répertoire de sources classées par système</li>
-  </ul>
+  <p class="accroche">Mon aide-mémoire pour la pratique en nutrition clinique.</p>
+  <p>Plus de 45 fiches synthèses par pathologie, du nourrisson à la personne aînée : évaluation, cibles nutritionnelles, interventions et suivi.</p>
+  <p>Avec des outils de calcul et un répertoire de sources classées par système.</p>
   <a class="bouton" href="https://mcn.arianepelletier.ca">Ouvrir mon compagnon</a>
 </section>
 </body>
