@@ -25,6 +25,11 @@ h1,h2{font-family:Titre,Georgia,serif;font-weight:300;text-wrap:balance}
 .moi,.outil{display:flex;flex-direction:column;justify-content:center;padding:48px clamp(28px,6vw,104px)}
 h1{font-size:clamp(46px,6.6vw,100px);line-height:1.02;letter-spacing:-.02em}
 .role{margin-top:20px;font-size:20px;color:var(--doux)}
+.langue{position:absolute;top:18px;right:clamp(16px,2.6vw,40px);display:flex}
+.langue[hidden]{display:none}
+.langue button{min-width:44px;height:44px;padding:0;border:5px solid transparent;border-radius:12px;background:none;color:#fff;font:600 15px/1 Figtree,system-ui,sans-serif;cursor:pointer}
+@media(hover:hover){.langue [aria-pressed=false]:hover{text-decoration:underline;text-underline-offset:4px}}
+.langue [aria-pressed=true]{background:#fcf9f4 padding-box;color:#046852}
 .liens{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:24px}
 .liens a{color:var(--lien);font-weight:600;padding:10px 0;text-underline-offset:4px}
 .outil{background:var(--vert);color:#fff;align-items:flex-start}
@@ -35,7 +40,7 @@ h2{font-size:clamp(28px,2.7vw,40px);line-height:1.15}
 .bouton{display:inline-flex;align-items:center;min-height:52px;margin-top:28px;padding:12px 28px;border-radius:26px;background:#fcf9f4;color:#046852;font-weight:600;text-decoration:none}
 .bouton:hover{background:#ade2d0}
 :focus-visible{outline:3px solid var(--lien);outline-offset:4px}
-.outil :focus-visible{outline-color:#9cfbdd}
+.outil :focus-visible,.langue :focus-visible{outline-color:#9cfbdd}
 .texte{max-width:100%}
 .demo{position:relative;width:100%;max-width:460px;margin:36px 0 0}
 .demo video{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:14px;background:#e5eee2}
@@ -56,7 +61,12 @@ h2{font-size:clamp(28px,2.7vw,40px);line-height:1.15}
 @media(max-width:760px),(max-width:1024px) and (orientation:portrait){
   body{grid-template-columns:1fr;grid-template-rows:minmax(18vh,auto) 1fr}
   .moi{justify-content:flex-end;padding:max(32px,env(safe-area-inset-top)) 28px 26px}
-  .role{margin-top:14px;font-size:18px}
+  .moi{position:relative}
+  .role{margin-top:14px;font-size:18px;padding-right:100px}
+  .langue{top:auto;bottom:18px;right:23px}
+  .langue button{color:var(--lien)}
+  .langue [aria-pressed=true]{background-color:var(--vert);color:#fff}
+  .outil .langue :focus-visible,.langue :focus-visible{outline-color:var(--lien)}
   .outil{justify-content:flex-start;padding:26px 28px max(48px,env(safe-area-inset-bottom))}
   .logo{width:72px;margin:0 0 12px -5px}
   h2{font-size:clamp(21px,6.6vw,34px)}
@@ -69,7 +79,11 @@ h2{font-size:clamp(28px,2.7vw,40px);line-height:1.15}
 <body>
 <main class="moi">
   <h1>Ariane Pelletier</h1>
-  <p class="role">Stagiaire en nutrition</p>
+  <p class="role" data-t="role">Stagiaire en nutrition</p>
+  <div class="langue" role="group" aria-label="Langue / Language" hidden>
+    <button type="button" lang="fr" data-langue="fr" aria-label="Français" aria-pressed="true">FR</button>
+    <button type="button" lang="en" data-langue="en" aria-label="English" aria-pressed="false">EN</button>
+  </div>
   <!-- POUR AJOUTER DES LIENS (LinkedIn, page professionnelle) : retirer cette ligne et la ligne « FIN », puis mettre les vraies adresses.
   <nav class="liens" aria-label="Liens">
     <a href="ADRESSE">LinkedIn</a>
@@ -79,11 +93,11 @@ h2{font-size:clamp(28px,2.7vw,40px);line-height:1.15}
 <section class="outil" aria-labelledby="outil">
   <div class="texte">
   <svg class="logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28C16 19 11 13.5 3 12.5 3 21.5 7.5 27.5 16 28Z"/><path d="M16 28C16 19 21 13.5 29 12.5 29 21.5 24.5 27.5 16 28Z" fill="currentColor" fill-opacity=".28"/><path d="M16 28V10.5"/><path d="M16 11.5C13.8 7.6 16 3.8 21.5 3 22.3 8 20.3 11.3 16 11.5Z" fill="currentColor" stroke="none"/></svg>
-  <h2 id="outil">Mon Compagnon Nutrition</h2>
-  <p class="accroche">Mon aide-mémoire pour la pratique en nutrition clinique.</p>
-  <p>Plus de 45 fiches synthèses, une par pathologie, couvrent les différents âges, du nourrisson à la personne aînée. Elles m’accompagnent dans l’évaluation, le choix des cibles nutritionnelles, les interventions et le suivi.</p>
-  <p>S’y ajoutent des outils de calcul et un répertoire de sources classées par système.</p>
-  <a class="bouton" href="https://mcn.arianepelletier.ca">Ouvrir mon compagnon</a>
+  <h2 id="outil" lang="fr">Mon Compagnon Nutrition</h2>
+  <p class="accroche" data-t="accroche">Mon aide-mémoire pour la pratique en nutrition clinique.</p>
+  <p data-t="fiches">Plus de 45 fiches synthèses, une par pathologie, couvrent les différents âges, du nourrisson à la personne aînée. Elles m’accompagnent dans l’évaluation, le choix des cibles nutritionnelles, les interventions et le suivi.</p>
+  <p data-t="outils">S’y ajoutent des outils de calcul et un répertoire de sources classées par système.</p>
+  <a class="bouton" data-t="bouton" href="https://mcn.arianepelletier.ca/">Ouvrir mon compagnon</a>
   </div>
   <figure class="demo">
     <video controls muted loop playsinline preload="none" width="1200" height="900" poster="mcn-promo-affiche.jpg" src="mcn-promo.mp4" aria-label="Aperçu animé et muet de l’outil : liste des fiches, courbe de croissance, nutrition entérale, courbe des glycémies et fiche synthèse"></video>
@@ -94,18 +108,59 @@ h2{font-size:clamp(28px,2.7vw,40px);line-height:1.15}
   </figure>
 </section>
 <script>
+// Français ou anglais. Le français est écrit dans la page ; tout changement de texte demande sa traduction ici.
+{
+  const EN = {
+    role: 'Nutrition intern',
+    accroche: 'My quick reference for clinical nutrition practice.',
+    fiches: 'More than 45 topic summaries, one per condition, cover every age group, from infants to older adults. They support me through assessment, choosing nutrition targets, interventions and follow-up.',
+    outils: 'There are also calculation tools and a directory of sources organized by body system.',
+    bouton: 'Open my companion',
+    description: 'Ariane Pelletier, nutrition intern. Mon Compagnon Nutrition, a quick reference for clinical nutrition practice: more than 45 topic summaries, one per condition, from infants to older adults, with calculation tools and a directory of sources organized by body system.',
+    video: 'Silent animated preview of the tool, in French: topic list, growth chart, enteral nutrition, blood glucose chart and topic summary'
+  };
+  const textes = [...document.querySelectorAll('[data-t]')], choix = document.querySelector('.langue');
+  const description = document.querySelector('meta[name=description]'), video = document.querySelector('video'), lien = document.querySelector('.bouton');
+  const FR = { description: description.content, video: video.getAttribute('aria-label') };
+  for (const e of textes) FR[e.dataset.t] = e.textContent;
+  const appliquer = langue => {
+    const T = langue === 'en' ? EN : FR;
+    document.documentElement.lang = langue + '-CA';
+    for (const e of textes) e.textContent = T[e.dataset.t];
+    description.content = T.description;
+    video.setAttribute('aria-label', T.video);
+    lien.href = 'https://mcn.arianepelletier.ca/?lang=' + langue;
+    for (const b of choix.children) b.setAttribute('aria-pressed', b.dataset.langue === langue);
+    document.dispatchEvent(new Event('langue'));
+  };
+  const valide = l => l === 'en' || l === 'fr' ? l : null;
+  let garde = null;
+  try { garde = localStorage.getItem('langue'); } catch {}
+  choix.addEventListener('click', e => {
+    const l = e.target.dataset.langue;
+    if (!l) return;
+    try { localStorage.setItem('langue', l); } catch {}
+    const u = new URL(location.href);
+    if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(null, '', u); }
+    appliquer(l);
+  });
+  choix.hidden = false;
+  appliquer(valide(new URLSearchParams(location.search).get('lang')) || valide(garde) || 'fr');
+}
 // La vidéo joue sans son quand elle est à l'écran. Elle reste fixe pour les personnes qui limitent les animations.
 {
   const demo = document.querySelector('.demo'), video = demo.querySelector('video'), bouton = demo.querySelector('button');
   let voulu = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const afficher = () => {
     demo.classList.toggle('arret', video.paused);
-    bouton.setAttribute('aria-label', video.paused ? 'Lire la vidéo' : 'Mettre la vidéo en pause');
+    const en = document.documentElement.lang === 'en-CA';
+    bouton.setAttribute('aria-label', video.paused ? (en ? 'Play the video' : 'Lire la vidéo') : (en ? 'Pause the video' : 'Mettre la vidéo en pause'));
   };
   const lire = () => video.play().catch(afficher);
   video.controls = false;
   video.muted = true;
   bouton.hidden = false;
+  document.addEventListener('langue', afficher);
   video.addEventListener('play', afficher);
   video.addEventListener('pause', afficher);
   bouton.addEventListener('click', () => { voulu = video.paused; voulu ? lire() : video.pause(); });
