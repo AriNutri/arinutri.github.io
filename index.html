@@ -117,7 +117,7 @@ h2{font-size:clamp(28px,2.7vw,40px);line-height:1.15}
     outils: 'There are also calculation tools and a directory of sources organized by body system.',
     bouton: 'Open my companion',
     description: 'Ariane Pelletier, nutrition intern. Mon Compagnon Nutrition, a quick reference for clinical nutrition practice: more than 45 topic summaries, one per condition, from infants to older adults, with calculation tools and a directory of sources organized by body system.',
-    video: 'Silent animated preview of the tool, in French: topic list, growth chart, enteral nutrition, blood glucose chart and topic summary'
+    video: 'Silent animated preview of the tool: topic list, growth chart, enteral nutrition, blood glucose chart and topic summary'
   };
   const textes = [...document.querySelectorAll('[data-t]')], choix = document.querySelector('.langue');
   const description = document.querySelector('meta[name=description]'), video = document.querySelector('video'), lien = document.querySelector('.bouton');
@@ -147,7 +147,7 @@ h2{font-size:clamp(28px,2.7vw,40px);line-height:1.15}
   choix.hidden = false;
   appliquer(valide(new URLSearchParams(location.search).get('lang')) || valide(garde) || 'fr');
 }
-// La vidéo joue sans son quand elle est à l'écran. Elle reste fixe pour les personnes qui limitent les animations.
+// La vidéo suit la langue de la page ; si la version anglaise manque, la française reste. Elle joue sans son quand elle est à l'écran. Elle reste fixe pour les personnes qui limitent les animations.
 {
   const demo = document.querySelector('.demo'), video = demo.querySelector('video'), bouton = demo.querySelector('button');
   let voulu = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -160,12 +160,29 @@ h2{font-size:clamp(28px,2.7vw,40px);line-height:1.15}
   video.controls = false;
   video.muted = true;
   bouton.hidden = false;
-  document.addEventListener('langue', afficher);
+  let visible = false;
+  const source = en => {
+    const src = en ? 'mcn-promo-en.mp4' : 'mcn-promo.mp4';
+    if (video.getAttribute('src') === src) return;
+    video.poster = en ? 'mcn-promo-affiche-en.jpg' : 'mcn-promo-affiche.jpg';
+    video.src = src;
+    if (voulu && visible) lire(); else afficher();
+  };
+  const suivre = () => {
+    afficher();
+    const en = () => document.documentElement.lang === 'en-CA';
+    if (!en()) return source(false);
+    const essai = new Image();
+    essai.onload = () => { if (en()) source(true); };
+    essai.src = 'mcn-promo-affiche-en.jpg';
+  };
+  document.addEventListener('langue', suivre);
+  video.addEventListener('error', () => source(false));
   video.addEventListener('play', afficher);
   video.addEventListener('pause', afficher);
   bouton.addEventListener('click', () => { voulu = video.paused; voulu ? lire() : video.pause(); });
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (voulu) lire(); } else video.pause(); }, { threshold: 0.25 }).observe(video);
-  afficher();
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { if (voulu) lire(); } else video.pause(); }, { threshold: 0.25 }).observe(video);
+  suivre();
 }
 </script>
 </body>
